@@ -1,0 +1,9 @@
+<input type="text" [(ngModel)]="searchText" placeholder="Rechercher une suggestion" />
+
+<ul>
+  <li *ngFor="let suggestion of suggestions">
+    <ng-container *ngIf="suggestion.title.toLowerCase().includes(searchText.toLowerCase())">
+      <strong>{{ suggestion.title }}</strong>: {{ suggestion.description }}
+    </ng-container>
+  </li>
+</ul>
