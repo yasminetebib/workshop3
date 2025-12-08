@@ -1,0 +1,4 @@
+<div *ngFor="let suggestion of suggestions">
+  <h3>{{ suggestion.title }}</h3>
+  <button [routerLink]="[suggestion.id]">Details</button>
+</div>

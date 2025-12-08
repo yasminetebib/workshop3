@@ -1,9 +1,19 @@
-<input type="text" [(ngModel)]="searchText" placeholder="Rechercher une suggestion" />
-
-<ul>
-  <li *ngFor="let suggestion of suggestions">
-    <ng-container *ngIf="suggestion.title.toLowerCase().includes(searchText.toLowerCase())">
-      <strong>{{ suggestion.title }}</strong>: {{ suggestion.description }}
-    </ng-container>
-  </li>
-</ul>
+<div class="list-suggestion-container">
+  
+  <input 
+    type="text" 
+    placeholder="Rechercher par titre..." 
+    [(ngModel)]="searchText"
+  >
+  <ul class="suggestion-list">
+    <li *ngFor="let suggestion of filteredSuggestions">
+      
+      <h3>{{ suggestion.title }}</h3>
+      <p>Catégorie: **{{ suggestion.category }}**</p>
+      <p>Statut: **{{ suggestion.status }}**</p>
+      
+      <button [routerLink]="['/suggestions', suggestion.id]">Détails</button>
+      
+    </li>
+  </ul>
+</div>
