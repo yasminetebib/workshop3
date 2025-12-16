@@ -5,6 +5,5 @@ export interface Suggestion {
   category: string;
   date: Date;
   status: string;
-  likes?: number;
-  favorite?: boolean;
+  nbLikes: number; // ajouté si pas déjà présent
 }

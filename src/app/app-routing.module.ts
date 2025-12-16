@@ -26,4 +26,9 @@ const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
+import { SuggestionFormComponent } from './features/suggestions/suggestion-form/suggestion-form.component';
+
+const routes: Routes = [
+  { path: 'add-suggestion', component: SuggestionFormComponent },
+  { path: '', redirectTo: '/suggestions', pathMatch: 'full' },
 export class AppRoutingModule { }

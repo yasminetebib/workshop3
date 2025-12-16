@@ -1,0 +1,43 @@
+<form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Titre :</label>
+    <input formControlName="title" />
+    <div *ngIf="f.title.invalid && (f.title.dirty || f.title.touched)">
+      <small *ngIf="f.title.errors?.required">Le titre est obligatoire.</small>
+      <small *ngIf="f.title.errors?.minlength">Minimum 5 caractères.</small>
+      <small *ngIf="f.title.errors?.pattern">Doit commencer par une majuscule et ne contenir que des lettres.</small>
+    </div>
+  </div>
+
+  <div>
+    <label>Description :</label>
+    <textarea formControlName="description"></textarea>
+    <div *ngIf="f.description.invalid && (f.description.dirty || f.description.touched)">
+      <small *ngIf="f.description.errors?.required">La description est obligatoire.</small>
+      <small *ngIf="f.description.errors?.minlength">Minimum 30 caractères.</small>
+    </div>
+  </div>
+
+  <div>
+    <label>Catégorie :</label>
+    <select formControlName="category">
+      <option value="">Sélectionner une catégorie</option>
+      <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+    </select>
+    <div *ngIf="f.category.invalid && (f.category.dirty || f.category.touched)">
+      <small>La catégorie est obligatoire.</small>
+    </div>
+  </div>
+
+  <div>
+    <label>Date :</label>
+    <input formControlName="date" readonly />
+  </div>
+
+  <div>
+    <label>Status :</label>
+    <input formControlName="status" readonly />
+  </div>
+
+  <button type="submit" [disabled]="suggestionForm.invalid">Soumettre</button>
+</form>
